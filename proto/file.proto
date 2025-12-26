@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package storage;
+
+service Storage {
+  rpc Upload (FileRequest) returns (FileResponse);
+  rpc Download (FileName) returns (FileResponse);
+}
+
+message FileRequest {
+  string filename = 1;
+  bytes data = 2;
+}
+
+message FileName {
+  string filename = 1;
+}
+
+message FileResponse {
+  string message = 1;
+  bytes data = 2;
+}
